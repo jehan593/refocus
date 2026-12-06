@@ -157,7 +157,7 @@ function checkTikTokRedirect() {
   const path = window.location.pathname;
   const isExplore = path === "/explore" || path.startsWith("/explore/");
   if (isExplore && behaviorState.has("redirect-explore") && canRedirect()) {
-    window.location.replace("/following");
+    window.location.replace("/profile");
   }
 }
 
@@ -227,15 +227,16 @@ ytmusic-fullbleed-thumbnail-renderer img,
   content: url("${chrome.runtime.getURL("icons/icon128.png")}") !important;
 }`;
 
-// Force the home feed to Following whenever For You is active. X and Reddit
-// switch tabs in place; TikTok uses its separate /following route. Tabs
-// outside For You (News / Tech / etc.) are user choices and are left alone.
+// Force the home feed to Following/Profile whenever For You is active. X and
+// Reddit switch tabs in place; TikTok uses a dedicated route. Tabs outside For
+// You (News / Tech / etc.) are user choices and are left alone.
 const FOLLOWING_POLL_INTERVAL = 500;
 const FOLLOWING_HOME_PATHS = {
   "x.com": ["/home"],
   "reddit.com": ["/"],
   "tiktok.com": ["/", "/foryou"]
 };
+const TIKTOK_HOME_DESTINATION = "/profile";
 let followingTimer = 0;
 
 function tabLabel(el) {
@@ -265,8 +266,8 @@ function checkOpenFollowing() {
   const homePaths = FOLLOWING_HOME_PATHS[HOST] || [];
   if (!homePaths.includes(location.pathname)) return;
   if (HOST === "tiktok.com") {
-    // TikTok uses a separate Following feed route instead of a home tab.
-    if (canRedirect()) window.location.replace("/following");
+    // TikTok uses a dedicated route instead of an in-place home tab.
+    if (canRedirect()) window.location.replace(TIKTOK_HOME_DESTINATION);
     return;
   }
   const tabs = findFeedTabs();
@@ -310,6 +311,22 @@ const BEHAVIORS = {
     }
   },
   "open-following": {
+    apply() {
+      if (followingTimer) return;
+      checkOpenFollowing();
+      followingTimer = window.setInterval(
+        checkOpenFollowing,
+        FOLLOWING_POLL_INTERVAL
+      );
+    },
+    revert() {
+      if (followingTimer) {
+        window.clearInterval(followingTimer);
+        followingTimer = 0;
+      }
+    }
+  },
+  "open-profile": {
     apply() {
       if (followingTimer) return;
       checkOpenFollowing();

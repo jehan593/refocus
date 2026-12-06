@@ -69,11 +69,11 @@ web.whatsapp.com##.x2vl965.xe2zdcy.x1a8lsjc.x1h678fw > .xvtqlqk.xdx6fka.x1vqgdyp
 web.whatsapp.com##div.x18qnofl.x14atkfc:nth-of-type(2)
 
 ! --- TikTok ---
-! Hide "For You" and open Following
+! Hide "For You" and open Profile
 tiktok.com##[data-e2e="nav-foryou"]
 tiktok.com##a[href="/foryou"]
 tiktok.com##[class*="DivSideNavContainer"] a[href="/"]:not([data-e2e="tiktok-logo"]):not([class*="LinkLogo"])
-tiktok.com##@behavior:open-following
+tiktok.com##@behavior:open-profile
 ! Hide "Explore"
 tiktok.com##[data-e2e="nav-explore"]
 tiktok.com##a[href="/explore"]

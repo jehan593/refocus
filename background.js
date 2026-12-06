@@ -83,7 +83,8 @@ async function fetchFilters() {
 const COMBINED_TOGGLES = {
   "x:hide-for-you-and-open-following": "x:hide-for-you",
   "reddit:hide-for-you-and-open-following": "reddit:hide-for-you",
-  "tiktok:hide-for-you-and-open-following": "tiktok:hide-for-you"
+  "tiktok:hide-for-you-and-open-following": "tiktok:hide-for-you",
+  "tiktok:hide-for-you-and-open-profile": "tiktok:hide-for-you-and-open-following"
 };
 const RETIRED_TOGGLES = [
   ...Object.values(COMBINED_TOGGLES),
