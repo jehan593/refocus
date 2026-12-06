@@ -48,7 +48,8 @@ www.reddit.com##left-nav-top-section
 ! Hide "For You" and open Following
 www.reddit.com###feed-tab-1
 www.reddit.com##@behavior:open-following
-! Hide games card
+! Hide games cards and navigation bar section
+www.reddit.com##games-section-badge-controller > faceplate-expandable-section-helper > .rounded-none.border-none.bg-transparent.m-0.p-0
 www.reddit.com##.nd\:visible > faceplate-expandable-section-helper > .rounded-none.border-none.bg-transparent.m-0.p-0
 ! Hide recommended communities
 www.reddit.com##.my-2xs.py-2xs.px-md.flex-col.flex.nd\:visible
