@@ -35,12 +35,12 @@ music.youtube.com##@behavior:hide-images
 music.youtube.com##@behavior:hide-videos
 
 ! --- Spotify ---
-! Hide home suggestions
-open.spotify.com##.contentSpacing.kS9ybJVUDlfs_4RLFhwR
 ! Hide "Browse All" button
-open.spotify.com##.WOA7FPCjtFzDZ3kt_prW
+open.spotify.com##.IRoFtQPfYybnsl5DpVjw > .encore-internal-color-text-subdued.e-101111-button-tertiary--text-subdued.e-101111-button-tertiary--condensed-all.e-101111-button-tertiary--icon-only.e-101111-button-tertiary--icon-only-medium.e-101111-overflow-wrap-anywhere.e-101111-legacy-button-tertiary.e-101111-legacy-button > .e-101111-button__icon-wrapper > .e-101111-icon
+! Hide home suggestions
+open.spotify.com##.contentSpacing.YQm_wsx7Ts5zBY4GiBdK
 ! Hide playlist suggestions
-open.spotify.com##.XqHQfCQKeUvdGCulQZwO
+open.spotify.com##.raREwXKOg57fuop6SICn
 
 ! --- Reddit ---
 ! Hide navigation
